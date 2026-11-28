@@ -1,7 +1,7 @@
 # Caveman Encoding
 
 ## What
-Token-compressed language for LLM-facing documents. ~75% fewer tokens than prose while staying precise.
+Token-compressed language for LLM-facing documents. Fewer tokens than prose while staying precise. Optional idea, worth it only for specs that are read many times.
 
 ## Grammar Rules
 1. Drop articles (a, an, the)
@@ -45,8 +45,8 @@ Never compress: code blocks, paths, URLs, identifiers, numbers, error strings, S
 - Commit messages → normal English
 - Code comments → normal English
 
-## Why It Works
-Spec loaded every invocation. 75% fewer tokens = 75% fewer dollars & faster reads. Symbols unambiguous. Human skims fast too.
+## Why It Works (and its limits)
+Spec loaded every invocation. Fewer tokens = faster reads. But output tokens are a tiny share of total cost, so compressing output saves little. Measure before claiming any saving (see token-efficiency.md). Symbols unambiguous. Human skims fast too.
 
 ## Source
 - Cavekit FORMAT.md + caveman skill (JuliusBrussee/cavekit)

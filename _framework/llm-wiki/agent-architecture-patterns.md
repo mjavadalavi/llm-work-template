@@ -23,7 +23,7 @@
 3. **Tool Access** — pre-defined named tools with validation, approval gating, path restrictions
 4. **Minimizing Context Bloat** — clip long outputs, reduce transcript, deduplicate file reads, recency-weighted compression
 5. **Structured Session Memory** — working memory (distilled state) + full transcript (durable JSON)
-6. **Delegation with Bounded Subagents** — parallelize into subtasks; subagents inherit context but constrained (read-only, limited recursion)
+6. **Delegation with Bounded Subagents** — parallelize into subtasks; a normal subagent starts with a fresh context and gets only its prompt (only a "fork" shares the parent's context)
 
 ## Deep Agents (LangChain)
 - **Subagents**: context isolation, prevent "dumb zone" (context rot)
@@ -39,10 +39,13 @@
 | Cost | Lower | Higher (parallel calls) |
 
 ## Key Insight
-Multi-agent research system (Opus 4 lead + Sonnet 4 subagents) outperformed single Opus 4 by 90.2% on research tasks. Token usage explained 80% of performance variance.
+Multi-agent (Opus lead + Sonnet subagents) beat a single-agent setup on broad research tasks, but token usage explained most of the performance variance (Anthropic multi-agent research blog; unverified here). Multi-agent is a tool for breadth, not a default.
+
+## Default
+The main agent does the work directly. Multi-agent patterns apply only for broad search, truly independent parallel work, or independent review of important or risky changes.
 
 ## Sources
-- building-effective-agents.md (Anthropic)
-- components-of-coding-agent.md (Raschka)
-- multi-agent-deep-agents.md (LangChain)
-- llm-agent-build-guide.md (Vellum)
+- Anthropic: Building Effective Agents
+- Sebastian Raschka: components of a coding agent
+- LangChain: deep agents
+- Vellum: LLM agent build guide

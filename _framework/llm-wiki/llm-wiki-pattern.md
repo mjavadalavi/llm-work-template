@@ -37,5 +37,4 @@ LLM's job: everything else.
 - Schema = AGENTS.md + skills/ definitions
 
 ## Source
-- _sources/llm-wiki.md (original pattern document)
 - Related: Vannevar Bush's Memex (1945) — private curated knowledge with associative trails

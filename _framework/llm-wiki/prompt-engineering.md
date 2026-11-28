@@ -67,5 +67,5 @@
 8. Clarifier should ask targeted questions, not just infer
 
 ## Sources
-- Prompt-Engineering-Guide (DAIR.AI): prompts-intro.md, prompts-basic-usage.md, prompts-advanced-usage.md, prompts-applications.md, prompts-reliability.md
-- spec-kit: templates/commands/clarify.md, specify.md, plan.md, tasks.md, implement.md
+- Prompt Engineering Guide (DAIR.AI, GitHub)
+- Spec Kit (GitHub): specify / clarify / plan / tasks / implement commands

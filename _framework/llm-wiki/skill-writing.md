@@ -20,7 +20,7 @@ Skills load in layers:
 
 | Layer | What | Token Cost |
 |-------|------|------------|
-| 1. Metadata | `name` + `description` only | ~100 tokens/skill |
+| 1. Metadata | `name` + `description` only | small (~100 tokens/skill, unverified) |
 | 2. Instructions | Full SKILL.md body | ~500 lines max |
 | 3. Resources | Reference files, scripts, templates | Loaded only when referenced |
 
@@ -87,15 +87,13 @@ Skills defined with `name` + `description` in YAML frontmatter work across:
 
 ## Our Framework's Skill System
 
-Our skills are defined as YAML in `pkg/assets/template/skills-defs/` with two content fields:
+If a target project generates skills from YAML source, keep two content fields per skill:
 - `content` — human-readable (pedagogical, teaches the concept)
-- `cavemanized` — token-compressed (for agent use in tight context)
-
-The generation tool (`cmd/gen-skills/`) produces `.md` files with frontmatter. Mode flag selects which content field to use. Version overrides allow per-skill variant selection (e.g., `caveman@original.yaml`).
+- a compressed variant — token-compressed, for agent use in tight context
 
 Skills are for target projects using the framework, not framework development itself. They fall into two categories:
 1. **Generalized best practices** — language/framework-agnostic workflows (build, testing, deploy-config, release, problem-solving, code-generators)
-2. **Framework-tool skills** — how to use agent-facing framework tools (analytics, ask, backprop, caveman, mcp, etc.)
+2. **Framework-tool skills** — how to use agent-facing framework tools
 
 ## Sources
 - Claude API Docs: Skill authoring best practices (platform.claude.com)

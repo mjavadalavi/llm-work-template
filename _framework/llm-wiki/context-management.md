@@ -11,8 +11,9 @@ LLM context windows are finite and expensive. Every token of context costs:
 ### 1. Relevance Filtering
 Only include what the agent needs for THIS specific task:
 - Task description (always)
-- Applicable §V invariants (always)
-- Touched §I interfaces (always)
+- Applicable invariants (always)
+- Contracts/interfaces the change touches (always)
+- Callers of the code being changed (always)
 - File paths to modify (always)
 - Prior feedback from review/test (if iterating)
 - Related code snippets (only if non-obvious)
@@ -21,7 +22,7 @@ Only include what the agent needs for THIS specific task:
 Don't load everything upfront. Agent reads:
 1. Index first → find relevant pages
 2. Drill into specific pages
-3. Read code only for files it touches
+3. Read the code it changes, plus the callers and the contracts/interfaces the change touches
 
 ### 3. Structured Over Unstructured
 Pipe tables > prose paragraphs. §X.n addressing > "look at section 3 item 2".
@@ -29,8 +30,7 @@ Structured data = faster parsing = fewer tokens = less ambiguity.
 
 ### 4. Persistent State Over Context
 Instead of repeating info in every agent prompt:
-- Write to SPEC.md (persists across agents)
-- Write to llm-wiki/ (persists across sessions)
+- Write to llm-wiki/ (persists across sessions: requirements.md, plan.md, log.md)
 - Write to docs/ (persists across phases)
 - Reference file paths instead of inlining content
 
@@ -42,17 +42,17 @@ Agent output should be:
 - Code in fenced blocks, not inline
 
 ## Context Pack Template
-When spawning a subagent:
+When spawning a subagent (fresh context — it only knows its prompt):
 ```
 ## Task
 <one paragraph what to do>
 
 ## Constraints
-- §V.1: <invariant>
-- §V.3: <invariant>
+- <invariant>
+- <invariant>
 
 ## Interfaces
-- §I.api: POST /x → 200 {id}
+- POST /x → 200 {id}
 
 ## Files
 - Create: src/handlers/x.ts
@@ -65,7 +65,7 @@ When spawning a subagent:
 
 ## Anti-Patterns
 - Pasting entire files into prompt
-- Repeating SPEC.md contents (just reference it)
+- Repeating spec contents (just reference requirements.md)
 - Including irrelevant history
 - Verbose instructions when skill file covers it
 - Multiple agents reading same large file (use summary)

@@ -1,15 +1,17 @@
 ## Top-level structure
 
 - ./repo is a public code repo.
-- ./llm-wiki is where you would gather your knowledge.
-- ./_framework/llm-wiki is where other read-only framework knowledge has been gathered. 
+- ./llm-wiki is where you gather project knowledge and state (see "Project state" below).
+- ./_framework/llm-wiki is read-only framework knowledge. Catalog: `_framework/llm-wiki/index.md`.
 - ./_sources are sources for inspiration and knowledge gathering.
 
-**Remember**: Never mention things outside ./repo inside of it, unless they are publicly available (things that are available in _sources) but without mentioning our private structure.
+**Remember**: Never mention things outside ./repo inside of it, unless they are publicly available, and never mention our private structure.
 
 ## Git work style
 
 Your work will be in atomic commits (commits that don't break things and are atomic: can't be split), and with short messages like: "xxxx: yyyy" such as "chore: update README.md", but with long description as always.
+
+Commits and pushes happen only when the user asks for them.
 
 Project public documentation will be in ./repo/docs, and will be summaries about architecture, design decisions, how to use each feature, how to interact with this project, how it can be setup and deployed, and other things that have their place in every production-ready project's docs.
 
@@ -39,7 +41,7 @@ Document it well for other projects to be able to use it in even different progr
 
 ## How to execute
 
-- First read framework's llm-wiki topics. You will abide by them and this document.
+- Read CLAUDE.md and FRAMEWORK.md. Read topic pages only via the reading map in CLAUDE.md (catalog: `_framework/llm-wiki/index.md`). You will abide by them and this document.
 - Then finalize requirements
 - Research if required by user, or if you need knowledge about things from "_sources".
 - Then capture knowledge in llm-wiki
@@ -47,13 +49,38 @@ Document it well for other projects to be able to use it in even different progr
 - After architecture finalization, write on implementation stack and style.
 - Write Plans milestone-based consisting of small steps, with clear set of deliverables and release points (with publish and versioning in mind) marked.
 - Then execute.
-  - user may give you new considerations during tasks. do not execute them right there. instead, put them into a backlog, then readjust architecture and design for them, then the planning, then continue your work from where you stopped.
-  - Use your tools such as todo/task lists to manage work on smaller steps.
-  - Mark your progress in the planning docs of llm-wiki.
+  - user may give you new considerations during tasks. do not execute them right there. instead, put them into a backlog (llm-wiki/backlog.md), then readjust architecture and design for them, then the planning, then continue your work from where you stopped.
+  - Mark your progress only in llm-wiki/plan.md.
+
+## Project state (llm-wiki/)
+
+Project state lives in exactly these files — no other place tracks progress:
+
+- `requirements.md` — compact spec: needs, invariants, non-goals.
+- `plan.md` — milestones + task tracker with status. The only place progress is marked.
+- `decisions.md` — decision + reason + date.
+- `log.md` — append-only: what happened, failed attempts, blockers, handoff notes.
+- `backlog.md` — new ideas raised mid-task.
+- `index.md` — catalog of the wiki.
+
+## Agent work
+
+- By default the main agent does the work directly.
+- Use subagents only for: broad search, truly independent parallel work, or an independent review of important or risky changes.
+- A normal subagent starts with a fresh context and gets only its prompt (only a "fork" shares the parent's context). Pack the prompt: task, relevant invariants, interfaces, file paths.
+- Loops, retries and hooks always have a cap on attempts, time and cost.
+- Before claiming a token or cost saving, measure it (for example with `/context` and `/usage`); compare cost per accepted change, rework, and bugs.
+
+## Acceptance checks
+
+- Chosen by risk: money, auth, concurrency, data loss -> stronger checks.
+- Must run in CI.
+- Every fixed bug gets a regression test. Invariants help but do not replace tests.
+- Important or risky changes get an independent review; lint hooks do not replace it.
 
 ## Code style
 
-- Make sure to write highly-efficient parallelizable code being lock-free as possible and using high-performance backends, while not sacrificing code reusability, quality and other things.
+- Concurrent code must be simple and correct first. Optimize (including lock-free) only when a benchmark shows the need.
 - Code must be idiomatic to that language.
 - Use battle-tested libraries and packages when possible. Not every scenario needs to reinvent the wheel, unless said by the user.
 

@@ -33,11 +33,12 @@ Combines patterns 1, 2, 4, 5:
 4. Early break on quality gates (pattern 5)
 
 ## Orchestration Rules
-1. Orchestrator never implements. It delegates.
-2. Each subagent gets minimal context (context packing).
+1. The main agent does the work directly by default. Delegate to subagents only for broad search, truly independent parallel work, or independent review of important or risky changes.
+2. Each subagent starts with a fresh context and gets only its prompt — pack it minimal (context packing).
 3. Quality gates between steps: review after implement, test after review.
 4. Escalation path: if fix fails twice → stop and report to user.
-5. Log everything to llm-wiki/log.md.
+5. Cap every loop: max attempts, max time, max cost.
+6. Log everything to llm-wiki/log.md.
 
 ## Anti-Patterns
 - **Context dumping**: giving agent entire codebase
@@ -47,6 +48,5 @@ Combines patterns 1, 2, 4, 5:
 - **Over-decomposition**: splitting tasks so small overhead > work
 
 ## Sources
-- AgileCoder: ChatChain + ComposedPhase patterns
-- Ralph: fresh instance loop
+- AgileCoder: ChatChain + ComposedPhase patterns (arXiv:2406.11912)
 - Cavekit: minimal ceremony, single-thread

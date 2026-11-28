@@ -53,7 +53,6 @@ Six core areas: Commands, Testing, Project structure, Code style, Git workflow, 
 - Missing six core areas
 
 ## Source
-- good-spec-for-ai-agent.md (Addy Osmani)
-- best-practices.md (Jonathan Vila)
-- best-practices2.md (Reddit)
-- sample-agents-md-file.md
+- Addy Osmani: writing a good spec for AI agents
+- Jonathan Vila: best practices
+- Reddit threads on agent specs

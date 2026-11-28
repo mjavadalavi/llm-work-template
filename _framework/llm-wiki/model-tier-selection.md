@@ -3,51 +3,44 @@
 ## Principle
 Different tasks benefit from different model capabilities. Using a high-reasoning model for simple code generation wastes money. Using a fast model for architecture planning produces poor results.
 
-## Tier Definitions
+Use tiers, not version numbers — versions change; the tier split does not.
 
-### High (Reasoning)
-- Models: qwen3.7-max, qwen3.7-plus
-- Strengths: Complex reasoning, multi-step planning, architectural decisions, ambiguity resolution
-- Cost: High per token
-- Use for: Clarification, architecture, orchestration decisions
+## Tiers
 
-### Mid (Analysis)
-- Models: glm-5.1, qwen3.7-plus
-- Strengths: Thorough analysis, pattern recognition, balanced speed/quality
-- Cost: Moderate
-- Use for: Code review, test design, architecture review, task decomposition
+### Opus (deep reasoning)
+- Strengths: complex reasoning, multi-step planning, architectural decisions, ambiguity resolution
+- Cost: highest per token
+- Use for: hard design work, review of important or risky changes, orchestration judgment
 
-### Fast (Throughput)
-- Models: deepseek-v4-flash, minimax-m3
-- Strengths: High throughput, code generation, mechanical tasks
-- Cost: Low per token
-- Use for: Implementation, code formatting, simple edits
+### Sonnet (balanced)
+- Strengths: thorough analysis, most coding tasks, balanced speed/quality
+- Cost: moderate
+- Use for: most coding, code review, test design, task decomposition
+
+### Haiku (fast)
+- Strengths: high throughput, simple mechanical tasks
+- Cost: low per token
+- Use for: search, simple lookups, formatting, simple edits
 
 ## Assignment Matrix
 
-| Agent | Tier | Rationale |
-|-------|------|-----------|
-| clarifier | High | Must resolve ambiguity, infer requirements |
-| researcher | High + web | Must synthesize diverse sources |
-| architect | High | Complex system design, multi-milestone planning |
-| arch-reviewer | Mid | Analysis of existing designs, not creation |
-| orchestrator | High | Coordination decisions, escalation judgment |
-| implement | Fast | High-volume code generation |
-| reviewer | Mid | Thorough analysis, not creative work |
-| tester | Mid | Test design requires thought, not speed |
-| taskman | Mid | Task decomposition is structured analysis |
+| Task | Tier | Rationale |
+|------|------|-----------|
+| Clarifying requirements | Opus | Must resolve ambiguity, infer requirements |
+| Architecture | Opus | Complex system design, multi-milestone planning |
+| Review of important/risky changes | Opus | Deep analysis, catching subtle failures |
+| Most implementation | Sonnet | Quality with reasonable cost |
+| Review of routine changes | Sonnet | Thorough analysis, not creative work |
+| Test design | Sonnet | Requires thought, not just speed |
+| Broad search / lookups | Haiku | Cheap, high-volume retrieval |
+| Formatting / simple edits | Haiku | Mechanical work |
 
-## Dynamic Selection (Future)
-Could route by:
-- Task complexity (simple fix → fast, new feature → high)
-- File count (1 file → fast, 10 files → mid)
-- Review severity (minor → fast re-fix, major → high re-architect)
+## Dynamic Selection
+Route by:
+- Task complexity (simple fix → Haiku, new feature → Sonnet, hard design → Opus)
+- Review severity (minor → Sonnet re-fix, major → Opus re-architect)
 
 ## Cost Optimization
-- Batch similar tasks (implement all simple tasks with fast model)
-- Use high model only for decisions, not execution
-- Cache/spec persistent state to avoid re-derivation
-
-## Sources
-- Current agent definitions (model fields in frontmatter)
-- General LLM deployment patterns
+- Use the top tier only for decisions and risky review, not bulk execution
+- Persistent state (llm-wiki/) avoids re-derivation
+- Measure before claiming savings (see token-efficiency.md)

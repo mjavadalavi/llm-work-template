@@ -57,9 +57,10 @@ Before commit, check if edited files have learnings worth preserving in nearby C
 - Fresh context per agent → our subagent spawning model
 - Progress logging → our llm-wiki/log.md
 - Pattern consolidation → our llm-wiki knowledge entries
-- PRD as state → our SPEC.md §T task tracking
+- PRD as state → our plan.md task tracking
 - Quality gates → our review + test steps in build loop
 - One task per iteration → our per-task build loop
+- Caps → any autonomous loop here needs caps on attempts, time and cost
 
 ## Source
-- rtk-ai/ralph (CLAUDE.md, prd.json.example)
+- Not verified (the earlier citation was wrong and was removed).

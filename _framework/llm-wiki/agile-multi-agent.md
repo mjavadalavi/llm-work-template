@@ -52,11 +52,11 @@ Multiple fallback regex strategies for extracting code from LLM output:
 5. Syntax validation with ast.parse()
 
 ## Lessons for Our Framework
-- Sprint loop pattern → our build loop (per-task iteration)
-- Role-playing → our subagent spawning with specific roles
-- Self-reflection → our review step after implementation
+- Default is direct work by the main agent. AgileCoder's many roles and agents suit heavy parallel builds, not everyday tasks.
+- Sprint loop pattern → our build loop (per-task iteration), always capped
+- Self-reflection → our review step after implementation (independent review only for important or risky changes)
 - Early break → stop iterating when quality gate passes
-- Shared env → our SPEC.md + llm-wiki as persistent state
+- Shared env → our llm-wiki files (requirements.md, plan.md, log.md) as persistent state
 
 ## Source
 - FSoft-AI4Code/AgileCoder (arXiv:2406.11912)

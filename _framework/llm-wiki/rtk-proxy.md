@@ -1,7 +1,7 @@
 # RTK (Rust Token Killer)
 
 ## What
-High-performance CLI proxy that minimizes LLM token consumption by filtering CLI command output. 60-90% token savings.
+High-performance CLI proxy that minimizes LLM token consumption by filtering CLI command output. Large savings on command output (60-90%, tool's own claim, unverified).
 
 ## Architecture
 Command proxy: `main.rs` routes CLI commands via Clap enum to specialized filter modules in `src/cmds/*/`. Each module executes underlying command + compresses output. Token savings tracked in SQLite.

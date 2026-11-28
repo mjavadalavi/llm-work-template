@@ -4,9 +4,9 @@
 - Auto-generated AGENTS.md → -3% success, +20% cost (ETH Zurich 2025)
 - Human-written → +4% success, +19% cost (still wasteful)
 - Codebase overviews don't help navigation speed
-- Tools mentioned in AGENTS.md used 160x more than unmentioned
-- Instruction budget: ~150-200 instructions max (agent harness uses ~50)
-- Unnecessary requirements → +14-22% reasoning tokens
+- Tools mentioned in AGENTS.md get used far more than unmentioned ones (unverified)
+- Instruction budget is small: too many instructions dilute adherence to each (unverified)
+- Unnecessary requirements raise reasoning-token spend (unverified)
 
 ## What to Include
 - **WHAT**: tech stack, project structure, what each part does
@@ -54,4 +54,4 @@
 - Single AGENTS.md for large monorepos
 
 ## Sources
-- agents-md-guide.md, writing-good-agents-md-file.md, agents-md-file-to-rule-them-all.md, complete-agents-md-file-guide.md, agents-md-website.md
+- ETH Zurich 2025 study of AGENTS.md effects (cited above)
